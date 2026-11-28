@@ -5,6 +5,10 @@ Portal web para consulta de disponibilidad y solicitud de espacios
 
 ## Demostración
 
+[![Ver demostración en YouTube](https://img.youtube.com/vi/ZN_tWrY3n3E/maxresdefault.jpg)](https://youtu.be/ZN_tWrY3n3E?si=xBmukjc0-NUtc808)
+
+> ▶️ [Ver video en YouTube](https://youtu.be/ZN_tWrY3n3E?si=xBmukjc0-NUtc808)
+
 <video src="demostracion-parmenia-espacios.mp4" controls width="100%"></video>
 
 > Si el reproductor no carga, [ver/descargar el video](demostracion-parmenia-espacios.mp4).
