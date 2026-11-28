@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal académico · Universidad La Salle</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#334155;font:14.5px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:#F8FAFC}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+
+/* ===== Cabecera institucional ===== */
+header{height:72px;background:#0F2D6B;color:#fff;display:flex;align-items:center;padding:0 clamp(12px,2vw,24px);gap:18px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(9,28,56,.22)}
+.menu{background:none;border:0;color:#93c5fd;font-size:28px;line-height:1;padding:6px 8px;border-radius:8px}
+.menu:hover{background:rgba(255,255,255,.1);color:#fff}
+.brand{display:flex;align-items:center;color:#fff;background:none;border:0;text-align:left;padding:0;font-size:26px;font-weight:700;line-height:.92;letter-spacing:-1px}
+.brand small{display:block;font-weight:400;font-size:14.5px;letter-spacing:.3px;color:#dbeafe;margin-top:2px}
+.star{font-size:34px;margin-right:7px;color:#D4AF37}
+
+/* Selector interactivo de perspectiva (Solicitante / Administrador) */
+.profile-wrap{margin-left:auto;position:relative}
+.profile-btn{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:5px 10px 5px 14px;text-align:right;transition:background .14s ease,border-color .14s ease}
+.profile-btn:hover{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.4)}
+.profile-btn.is-admin{background:rgba(212,175,55,.18);border-color:rgba(212,175,55,.72)}
+.profile-text strong{display:block;font-size:13px;line-height:1.15;letter-spacing:.01em}
+.profile-text small{display:block;font-size:11.5px;color:#dbeafe;line-height:1.15}
+.profile-btn.is-admin .profile-text small{color:#fde68a}
+.avatar{display:grid;place-items:center;background:#EBF2FF;color:#0F2D6B;border-radius:50%;width:34px;height:34px;font-size:13.5px;font-weight:800;flex-shrink:0}
+.profile-btn.is-admin .avatar{background:#D4AF37;color:#0F2D6B}
+.profile-caret{font-size:11px;opacity:.85;margin-left:-3px}
+
+.profile-menu{position:absolute;right:0;top:calc(100% + 8px);width:min(310px,92vw);background:#fff;color:#334155;border:1px solid #cbd8e6;border-radius:14px;box-shadow:0 18px 42px rgba(9,28,56,.26);padding:8px;z-index:40}
+.profile-menu-head{padding:6px 10px 8px;border-bottom:1px solid #e6eef5;margin-bottom:6px}
+.profile-menu-head strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#64748b}
+.profile-menu-head small{display:block;font-size:12px;color:#475569;margin-top:2px}
+.role-opt{width:100%;border:1px solid transparent;background:#fff;border-radius:10px;padding:9px 10px;display:flex;align-items:flex-start;gap:10px;text-align:left;transition:background .12s ease,border-color .12s ease}
+.role-opt:hover{background:#f8fafc;border-color:#dbe5f0}
+.role-opt.active{background:#EBF2FF;border-color:#93b4e8}
+.role-opt.active.admin-opt{background:#fefce8;border-color:#D4AF37}
+.role-badge{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12px;flex-shrink:0;background:#0F2D6B;color:#fff}
+.role-opt.admin-opt .role-badge{background:#D4AF37;color:#0F2D6B}
+.role-opt-body{flex:1;min-width:0}
+.role-opt-body b{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:#0F2D6B}
+.role-opt-body small{display:block;font-size:12px;color:#64748b;margin-top:2px;line-height:1.3}
+.role-check{color:#16A34A;font-weight:800;font-size:13px}
+.profile-menu-foot{margin-top:6px;padding-top:6px;border-top:1px solid #e6eef5}
+.reset-demo-btn{width:100%;border:0;background:transparent;color:#64748b;font-size:12px;padding:7px 10px;border-radius:8px;text-align:left}
+.reset-demo-btn:hover{background:#f1f5f9;color:#0F2D6B}
+
+/* ===== Layout principal ===== */
+.shell{display:grid;grid-template-columns:246px minmax(0,1fr)}
+.shell.closed{grid-template-columns:1fr}
+.shell.closed aside{display:none}
+aside{height:calc(100dvh - 72px);position:sticky;top:72px;overflow:auto;border-right:1px solid #dde6f0;padding:8px 6px;background:#fff;z-index:12}
+aside button{width:100%;border:0;background:#fff;text-align:left;display:flex;align-items:center;gap:12px;padding:9px 10px 9px 26px;min-height:40px;font-size:13.5px;border-radius:7px;color:#334155}
+aside button:hover,aside .active{background:#EBF2FF;color:#0F2D6B}
+aside .group{padding-left:10px;background:#f1f5f9;font-weight:700;color:#0F2D6B;margin-top:4px}
+aside .group span:last-child{margin-left:auto}
+aside svg{width:19px;height:19px;flex-shrink:0;color:#1d4e89}
+.nav-featured{font-weight:700;color:#0F2D6B}
+.nav-pill{margin-left:auto;background:#D4AF37;color:#0F2D6B;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:800}
+
+/* ===== Vistas generales del portal ===== */
+main{width:100%;max-width:1480px;padding:0 clamp(20px,6vw,120px) 48px;margin:auto}
+.progress{min-height:140px;display:flex;align-items:center;gap:4%;margin-bottom:36px}
+.figure{display:grid;place-items:center;flex-shrink:0;border-radius:60% 40% 55% 45%;background:#e2f7ad;width:82px;height:82px;font-size:58px}
+.graduate{background:#d0f1ff}
+.track{flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.track small{font-size:13px;color:#64748b}
+.bar{height:10px;background:#e2e8f0;border-radius:10px;margin:14px 0}
+.bar i{display:block;width:50%;height:100%;background:#0F2D6B;border-radius:10px;position:relative}
+.bar i:after{content:'';position:absolute;right:0;top:-5px;width:16px;height:16px;border:3px solid #0F2D6B;background:#fff;border-radius:50%}
+.percent{text-align:right;color:#0F2D6B;font-size:12px;font-weight:600}
+.section{display:flex;align-items:center;gap:14px;font-size:18px;color:#0F2D6B;margin:0 0 24px}
+.section:after{content:'';flex:1;border-top:2px dashed #94a3b8}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin-bottom:48px}
+.grade{display:flex;align-items:center;gap:12px}
+.grade span{background:#EBF2FF;border-radius:8px;padding:11px 14px;flex:1;font-size:13.5px;color:#0F2D6B}
+.grade b{color:#0F2D6B;font-weight:700}
+.payments{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-bottom:40px}
+.payment,.card{border:1px solid #d7e3ee;border-radius:12px;padding:18px;background:#fff}
+.payment{text-align:center;display:grid;justify-items:center;gap:14px}
+.payment small,.muted{color:#64748b}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;display:inline-flex;align-items:center;gap:4px;background:#dcfce7;color:#166534}
+.pill.pending{background:#fef3c7;color:#92400e}
+.pill.off{background:#fee2e2;color:#991b1b}
+.pill.neutral{background:#e2e8f0;color:#475569}
+.sub{padding-top:28px}
+.crumb{font-size:12.5px;color:#64748b}
+h1{font-size:28px;margin:8px 0;color:#0F2D6B}
+h2{font-size:18px;color:#0F2D6B;margin:0 0 8px}
+h3{font-size:15.5px;margin:0 0 6px;color:#0F2D6B}
+
+.primary,.secondary{border:1px solid #cbd8e6;border-radius:8px;padding:8px 14px;background:#fff;font-weight:600;font-size:13.5px;color:#1e293b}
+.secondary:hover{background:#f1f5f9}
+.primary{background:#0F2D6B;color:#fff;border-color:#0F2D6B}
+.primary:hover{background:#173f91}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{font-size:13px;font-weight:600;color:#334155;display:grid;gap:5px}
+input,select,textarea{border:1px solid #cbd8e6;border-radius:7px;padding:8px 10px;background:#fff;width:100%;color:#1e293b}
+fieldset{margin:12px 0;border:1px solid #d7e3ee;border-radius:9px;padding:8px 12px}
+fieldset legend{font-size:12.5px;font-weight:700;color:#475569;padding:0 6px}
+fieldset label{display:inline-flex;align-items:center;gap:6px;margin:4px 10px 4px 0;font-weight:400}
+input[type=checkbox]{width:auto}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.feedback{color:#DC2626;font-weight:600;font-size:13px;margin:8px 0 0}
+.notice{padding:10px 14px;background:#EBF2FF;border:1px solid #bfdbfe;color:#0F2D6B;border-radius:9px;font-size:13.5px;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.notice button{border:0;background:transparent;color:#0F2D6B;font-weight:700;padding:2px 6px}
+
+dialog{border:1px solid #cbd8e6;border-radius:14px;width:min(540px,94vw);max-height:90dvh;color:#334155;padding:20px 22px;box-shadow:0 24px 60px rgba(9,28,56,.34)}
+dialog::backdrop{background:rgba(9,28,56,.52);backdrop-filter:blur(2px)}
+.dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e6eef5}
+.dlg-head h2{margin:0;font-size:18px}
+.dlg-close{border:0;background:#f1f5f9;color:#475569;width:30px;height:30px;border-radius:8px;font-size:16px;line-height:1}
+.dlg-close:hover{background:#e2e8f0;color:#0F2D6B}
+.detail-rows{display:grid;gap:8px;font-size:13.5px;margin:10px 0}
+.detail-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #f1f5f9}
+.detail-row span:first-child{color:#64748b;font-weight:600}
+.detail-row span:last-child{text-align:right;color:#1e293b;font-weight:500}
+[hidden]{display:none!important}
+
+@media(max-width:1150px){
+  main{padding-inline:24px}
+  .shell{grid-template-columns:220px minmax(0,1fr)}
+  .shell.closed{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+  .shell{display:block}
+  aside{position:fixed;left:0;top:64px;width:252px;height:calc(100dvh - 64px);z-index:18;box-shadow:6px 10px 26px rgba(9,28,56,.28)}
+  header{height:64px;gap:10px}
+  .brand{font-size:21px}
+  .brand small{font-size:12px}
+  .star{font-size:26px}
+  .profile-text small{display:none}
+  .grades{grid-template-columns:1fr 1fr}
+  main{padding-inline:16px}
+  .formgrid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .grades{grid-template-columns:1fr}
+  .graduate{display:none}
+  .payments{grid-template-columns:1fr 1fr}
+  .profile-btn{padding:4px 8px 4px 10px;gap:7px}
+  .profile-text strong{font-size:12px}
+}
+</style>
+<link rel="stylesheet" href="campus-parallax.css">
+</head>
+<body>
+<header>
+  <button class="menu" id="menu" aria-label="Alternar menú lateral">☰</button>
+  <button class="brand" id="home" title="Ir al inicio del portal">
+    <span class="star" aria-hidden="true">✯</span>
+    <span>LaSalle<small>Universidad</small></span>
+  </button>
+
+  <div class="profile-wrap" id="profileWrap">
+    <button class="profile-btn" id="profileBtn" type="button" aria-haspopup="menu" aria-expanded="false"></button>
+    <div class="profile-menu" id="profileMenu" role="menu" hidden></div>
+  </div>
+</header>
+
+<div class="shell" id="shell">
+  <aside id="nav" aria-label="Navegación académica"></aside>
+  <main id="main"></main>
+</div>
+
+<dialog id="dialog"></dialog>
+
+<script src="campus-parallax.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const main = $('#main');
+const dlg = $('#dialog');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== Configuración institucional ===== */
+const groups = {
+  Estudiante: ['Avance curricular','Buscar libro','Buzón de sugerencias','Consolidado de notas','Constancia de matrícula','Eventos Extracurriculares','Historial de pagos','Ingresar a matricular','Mis Inasistencias','Mis calificaciones','Sílabos','Solicitar espacio','Trámites Universitarios'],
+  Recursos: ['Correo institucional','Horario de clases','Manual de usuario','Normativas académicas','Programación académica','Rol de Exámenes','Webinars']
+};
+const paths = [
+  'M5 3h11l3 3v15H5z M8 9h8 M8 13h8 M8 17h5',
+  'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1z M12 6v14',
+  'M3 6h18v13H3z M3 6l9 7 9-7',
+  'M3 5h18v16H3z M3 10h18 M7 2v6 M17 2v6 M7 14h3 M14 14h3',
+  'M4 9l14-5v16L4 15z M6 16l2 5h3l-2-6'
+];
+const icon = i => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="' + paths[i] + '"/></svg>';
+const course = ['Base de Datos I','Compiladores','Métodos de Software','Métodos Numéricos','Requisitos y métodos formales de Software','Sistemas Operativos'];
+const scores = ['15,50','16,40','17,10','14,80','18,20','16,75'];
+
+const spaces = [
+  { name: 'Auditorio Hno. Ludolfo Ojeda y Ojeda', short: 'Ludolfo Ojeda', cap: 70, use: 'Charlas académicas, ponencias y talleres técnicos' },
+  { name: 'Auditorio Hno. Benito Campos del Río', short: 'Benito Campos', cap: 100, use: 'Conferencias magistrales, ceremonias y hackatones' },
+  { name: 'Área Verde de la Universidad', short: 'Área Verde', cap: null, use: 'Ferias estudiantiles, activaciones y encuentros abiertos' }
+];
+
+const PERSONAS = {
+  student: {
+    id: 'student',
+    label: 'Estudiante',
+    subtitle: 'Solicitante · Cambiar vista',
+    avatar: 'E',
+    requesterName: 'Diego Quispe',
+    defaultRole: 'Estudiante',
+    desc: 'Consulta disponibilidad, agenda espacios y revisa tus solicitudes.',
+    isAdmin: false
+  },
+  teacher: {
+    id: 'teacher',
+    label: 'Docente',
+    subtitle: 'Solicitante · Cambiar vista',
+    avatar: 'D',
+    requesterName: 'Mg. Patricia Morales',
+    defaultRole: 'Docente',
+    desc: 'Solicita auditorios para clases abiertas, ponencias o talleres.',
+    isAdmin: false
+  },
+  admin: {
+    id: 'admin',
+    label: 'Administrador',
+    subtitle: 'Gestión de espacios · Cambiar vista',
+    avatar: 'AD',
+    requesterName: 'Coordinación TI / Campus',
+    defaultRole: 'Área administrativa',
+    desc: 'Aprueba o rechaza solicitudes y audita el historial completo del campus.',
+    isAdmin: true
+  }
+};
+
+/* ===== Utilidades de fecha y hora (Arequipa, UTC-5) ===== */
+const dateNow = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Lima', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const timeNowParts = () => {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const h = Number(parts.find(p => p.type === 'hour')?.value || 0);
+  const m = Number(parts.find(p => p.type === 'minute')?.value || 0);
+  return { h, m, total: h * 60 + m };
+};
+const parseD = s => { const [y, m, dd] = s.split('-').map(Number); return new Date(y, m - 1, dd, 12); };
+const fmtD = dt => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+const addDays = (dt, n) => { const x = new Date(dt); x.setDate(x.getDate() + n); return x; };
+const mondayOf = dt => addDays(dt, -((dt.getDay() + 6) % 7));
+const toMin = t => { const [a, b] = t.split(':').map(Number); return a * 60 + b; };
+const fromMin = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const fmtDuration = mins => {
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return (h ? h + 'h' : '') + (h && m ? ' ' : '') + (m ? m + 'm' : '');
+};
+const WDFULL = ['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+const MONTHS = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const H0 = 7 * 60;
+const H1 = 22 * 60;
+const HOUR_PX = 42;
+const STEP_MIN = 30;
+
+/* ===== Almacenamiento y datos iniciales de demostración ===== */
+const STORAGE_KEY = 'parmenia-reservas-v2';
+const PERSONA_KEY = 'parmenia-persona-v2';
+
+function seedDemoRows() {
+  const today = parseD(dateNow());
+  const d0 = fmtD(today);
+  const d1 = fmtD(addDays(today, 1));
+  const d2 = fmtD(addDays(today, 2));
+  const d3 = fmtD(addDays(today, 3));
+  const dm1 = fmtD(addDays(today, -1));
+  return [
+    {
+      id: 'demo-1',
+      title: 'Taller de Arquitectura Cloud & DevOps',
+      room: 0,
+      date: d1,
+      start: '10:00',
+      end: '12:00',
+      role: 'Estudiante',
+      requester: 'Diego Quispe',
+      kind: 'Taller',
+      count: 55,
+      equipment: ['Proyector', 'Micrófono'],
+      status: 'Aprobada',
+      owner: 'student',
+      createdAt: dm1 + ' 16:20',
+      reviewedBy: 'Coordinación TI',
+      reason: ''
+    },
+    {
+      id: 'demo-2',
+      title: 'Ponencia de Inteligencia Artificial Aplicada',
+      room: 1,
+      date: d1,
+      start: '10:30',
+      end: '12:30',
+      role: 'Docente',
+      requester: 'Mg. Patricia Morales',
+      kind: 'Ponencia',
+      count: 85,
+      equipment: ['Proyector', 'Micrófono', 'Sonido'],
+      status: 'Pendiente',
+      owner: 'teacher',
+      createdAt: d0 + ' 09:15',
+      reviewedBy: '',
+      reason: ''
+    },
+    {
+      id: 'demo-3',
+      title: 'Feria de Proyectos Parmenia Open Challenge',
+      room: 2,
+      date: d2,
+      start: '14:00',
+      end: '17:30',
+      role: 'Estudiante',
+      requester: 'Centro Federado de Software',
+      kind: 'Feria',
+      count: 140,
+      equipment: ['Sonido', 'Mesas', 'Sillas'],
+      status: 'Pendiente',
+      owner: 'student',
+      createdAt: d0 + ' 11:40',
+      reviewedBy: '',
+      reason: ''
+    },
+    {
+      id: 'demo-4',
+      title: 'Ceremonia de Reconocimiento Académico',
+      room: 1,
+      date: d3,
+      start: '16:00',
+      end: '18:00',
+      role: 'Área administrativa',
+      requester: 'Dirección Académica',
+      kind: 'Ceremonia',
+      count: 95,
+      equipment: ['Proyector', 'Micrófono', 'Sonido', 'Sillas'],
+      status: 'Aprobada',
+      owner: 'admin',
+      createdAt: dm1 + ' 10:05',
+      reviewedBy: 'Coordinación TI',
+      reason: ''
+    },
+    {
+      id: 'demo-5',
+      title: 'Ensayo General de Danza Universitaria',
+      room: 0,
+      date: dm1,
+      start: '18:00',
+      end: '20:00',
+      role: 'Estudiante',
+      requester: 'Elenco Cultural La Salle',
+      kind: 'Activación',
+      count: 82,
+      equipment: ['Sonido'],
+      status: 'Rechazada',
+      owner: 'student',
+      createdAt: fmtD(addDays(today, -3)) + ' 14:10',
+      reviewedBy: 'Coordinación TI',
+      reason: 'El aforo estimado (82) excede la capacidad del Auditorio Ludolfo Ojeda (70). Se sugirió el Área Verde.'
+    }
+  ];
+}
+
+function readRows() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      const seeded = seedDemoRows();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+      return seeded;
+    }
+    return JSON.parse(raw);
+  } catch {
+    return seedDemoRows();
+  }
+}
+
+function saveRows(rows) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+}
+
+const active = r => r.status === 'Pendiente' || r.status === 'Aprobada';
+const clash = (a, b) => a.room === b.room && a.date === b.date && a.start < b.end && b.start < a.end;
+const future = r => Date.parse(r.date + 'T' + r.start + ':00-05:00') > Date.now();
+
+/* ===== Estado de la interfaz ===== */
+let personaId = localStorage.getItem(PERSONA_KEY);
+if (!PERSONAS[personaId]) personaId = 'student';
+let page = location.hash === '#inicio' ? 'Inicio' : 'Solicitar espacio';
+let tab = 0; // Solicitante: 0=Disponibilidad, 1=Mis solicitudes | Admin: 0=Pendientes, 1=Calendario global, 2=Historial
+let view = 'semana'; // 'semana' | 'agenda'
+let roomFilter = -1;
+let weekOffset = 0;
+let day = dateNow();
+let notice = '';
+let histStatus = 'ALL';
+let histRoom = -1;
+let histRole = 'ALL';
+let histQuery = '';
+let unmountCampus;
+
+const getPersona = () => PERSONAS[personaId];
+const isAdmin = () => getPersona().isAdmin;
+
+function weekDaysList() {
+  const base = addDays(mondayOf(parseD(day)), weekOffset * 7);
+  return Array.from({ length: 7 }, (_, i) => fmtD(addDays(base, i)));
+}
+
+function rangeLabel(days) {
+  const a = parseD(days[0]), b = parseD(days[6]);
+  return a.getDate() + ' ' + MONTHS[a.getMonth()] + ' – ' + b.getDate() + ' ' + MONTHS[b.getMonth()] + ' ' + b.getFullYear();
+}
+
+function prettyDate(ds) {
+  const dt = parseD(ds);
+  const wd = WDFULL[(dt.getDay() + 6) % 7];
+  return wd.charAt(0).toUpperCase() + wd.slice(1) + ' ' + dt.getDate() + ' de ' + MONTHS[dt.getMonth()] + ' ' + dt.getFullYear();
+}
+
+/* ===== Selector de perfil en cabecera ===== */
+function renderProfile() {
+  const p = getPersona();
+  const btn = $('#profileBtn');
+  btn.classList.toggle('is-admin', p.isAdmin);
+  btn.innerHTML =
+    '<div class="profile-text"><strong>' + esc(p.label.toUpperCase()) + '</strong><small>' + esc(p.subtitle) + '</small></div>' +
+    '<b class="avatar">' + esc(p.avatar) + '</b><span class="profile-caret" aria-hidden="true">▾</span>';
+
+  const menu = $('#profileMenu');
+  menu.innerHTML =
+    '<div class="profile-menu-head"><strong>Perspectiva del portal</strong><small>Cambia entre solicitante y administración en tiempo real</small></div>' +
+    Object.values(PERSONAS).map(opt =>
+      '<button type="button" role="menuitemradio" aria-checked="' + (opt.id === personaId) + '" class="role-opt' + (opt.id === personaId ? ' active' : '') + (opt.isAdmin ? ' admin-opt' : '') + '" data-persona="' + opt.id + '">' +
+        '<span class="role-badge">' + esc(opt.avatar) + '</span>' +
+        '<span class="role-opt-body"><b>' + esc(opt.label) + (opt.id === personaId ? '<span class="role-check">✓</span>' : '') + '</b><small>' + esc(opt.desc) + '</small></span>' +
+      '</button>'
+    ).join('') +
+    '<div class="profile-menu-foot"><button type="button" class="reset-demo-btn" id="resetDemoBtn">↺ Restablecer datos de demostración</button></div>';
+
+  menu.querySelectorAll('[data-persona]').forEach(el => {
+    el.onclick = () => {
+      const next = el.dataset.persona;
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (next === personaId) return;
+      personaId = next;
+      localStorage.setItem(PERSONA_KEY, personaId);
+      tab = 0;
+      notice = 'Vista cambiada a ' + PERSONAS[personaId].label + '.';
+      if (page !== 'Solicitar espacio') {
+        page = 'Solicitar espacio';
+        location.hash = '#solicitar-espacio';
+      }
+      renderProfile();
+      renderNav();
+      render();
+    };
+  });
+
+  $('#resetDemoBtn').onclick = () => {
+    saveRows(seedDemoRows());
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    notice = 'Datos de demostración restablecidos.';
+    renderNav();
+    render();
+  };
+}
+
+$('#profileBtn').onclick = e => {
+  e.stopPropagation();
+  const menu = $('#profileMenu');
+  const open = menu.hidden;
+  menu.hidden = !open;
+  $('#profileBtn').setAttribute('aria-expanded', String(open));
+};
+document.addEventListener('click', e => {
+  const menu = $('#profileMenu');
+  if (!menu.hidden && !$('#profileWrap').contains(e.target)) {
+    menu.hidden = true;
+    $('#profileBtn').setAttribute('aria-expanded', 'false');
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#profileMenu').hidden) {
+    $('#profileMenu').hidden = true;
+    $('#profileBtn').setAttribute('aria-expanded', 'false');
+  }
+});
+
+/* ===== Navegación lateral ===== */
+function renderNav() {
+  const rows = readRows();
+  const pendCount = rows.filter(r => r.status === 'Pendiente').length;
+  const nav = $('#nav');
+  nav.innerHTML = '';
+  for (const [g, items] of Object.entries(groups)) {
+    const group = document.createElement('button');
+    const list = document.createElement('div');
+    group.className = 'group';
+    group.innerHTML = '<b>✯</b>' + g + '<span>⌄</span>';
+    group.setAttribute('aria-expanded', 'true');
+    group.onclick = () => {
+      list.hidden = !list.hidden;
+      group.setAttribute('aria-expanded', String(!list.hidden));
+    };
+    nav.append(group, list);
+
+    items.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.dataset.page = p;
+      const isSpaces = p === 'Solicitar espacio';
+      b.className = (isSpaces ? 'nav-featured ' : '') + (page === p ? 'active' : '');
+      const label = isSpaces && isAdmin() ? 'Gestión de espacios' : p;
+      const badge = isSpaces && isAdmin() && pendCount > 0 ? '<span class="nav-pill">' + pendCount + '</span>' : '';
+      b.innerHTML = icon(isSpaces ? 3 : [0,1,2,0,0,4,0,0,3,0,1,3,0][i]) + '<span>' + esc(label) + '</span>' + badge;
+      b.onclick = () => move(p);
+      list.append(b);
+    });
+  }
+}
+
+function move(p) {
+  page = p;
+  notice = '';
+  tab = 0;
+  location.hash = p === 'Inicio' ? '#inicio' : (p === 'Solicitar espacio' ? '#solicitar-espacio' : '');
+  if (innerWidth <= 800) $('#shell').classList.add('closed');
+  renderNav();
+  render();
+  scrollTo(0, 0);
+}
+
+let wasWide = innerWidth > 800;
+if (!wasWide) $('#shell').classList.add('closed');
+window.addEventListener('resize', () => {
+  const isWide = innerWidth > 800;
+  if (wasWide && !isWide) $('#shell').classList.add('closed');
+  if (!wasWide && isWide) $('#shell').classList.remove('closed');
+  wasWide = isWide;
+});
+$('#menu').onclick = () => $('#shell').classList.toggle('closed');
+$('#home').onclick = () => move('Inicio');
+
+/* ===== Vistas secundarias del portal ===== */
+const grades = () => '<div class="grades">' + course.map((c, i) => '<div class="grade"><span>' + c + '</span><b>' + scores[i] + '</b></div>').join('') + '</div>';
+const pay = () => '<div class="payments">' + ['MATRÍCULA','1RA. CUOTA','2DA. CUOTA','3RA. CUOTA','4TA. CUOTA','5TA. CUOTA'].map((p, i) => '<div class="payment"><b>' + p + '</b><span class="pill ' + (i > 3 ? 'off' : '') + '">' + (i > 3 ? 'Pendiente' : 'Cancelado') + '</span><small>2026-' + String(7 + i).padStart(2, '0') + '-15</small></div>').join('') + '</div>';
+const schedule = '<div class="card"><b>Lunes · 08:00 – 10:00</b><p>Base de Datos I · Pabellón Principal</p></div>';
+function dashboard() {
+  return '<div class="progress"><div class="figure" aria-hidden="true">🧑🏻‍💻</div><div class="track"><div class="row"><strong>Ingeniería de Software</strong><small>110 / 220 créditos</small></div><div class="bar"><i></i></div><div class="percent">50% completado</div></div><div class="figure graduate" aria-hidden="true">🧑🏻‍🎓</div></div><h2 class="section">Calificaciones</h2>' + grades() + '<h2 class="section">Pagos</h2>' + pay() + '<h2 class="section">Horarios</h2>' + schedule;
+}
+
+/* ===== Estructura del módulo con Parallax ===== */
+function campusModuleShell() {
+  return `<section class="campus-module" aria-labelledby="campus-title">
+    <div class="campus-scene" aria-hidden="true"><div class="campus-canvas"></div></div>
+    <div class="campus-content">
+      <header class="campus-hero" id="campus-hero" style="position:static;height:auto;background:none;box-shadow:none;padding-inline:4px"></header>
+      <div id="reservation-panel"></div>
+    </div>
+  </section>`;
+}
+
+function renderHero(rows) {
+  const hero = $('#campus-hero');
+  if (!hero) return;
+  const p = getPersona();
+  const todayStr = dateNow();
+  const todayCount = rows.filter(r => active(r) && r.date === todayStr).length;
+  const pendCount = rows.filter(r => r.status === 'Pendiente').length;
+  const approvedCount = rows.filter(r => r.status === 'Aprobada').length;
+  const mineCount = rows.filter(r => r.owner === personaId).length;
+
+  if (p.isAdmin) {
+    hero.innerHTML =
+      '<div class="campus-hero-copy">' +
+        '<div class="campus-hero-eyebrow"><span>Campus La Salle · Arequipa</span><span class="campus-role-pill is-admin">Administrador</span></div>' +
+        '<h1 id="campus-title">Gestión de espacios</h1>' +
+        '<p>Aprueba o rechaza solicitudes, detecta cruces horarios y consulta el historial completo de reservas.</p>' +
+      '</div>' +
+      '<div class="campus-hero-aside">' +
+        '<span class="campus-kpi' + (pendCount ? ' is-alert' : '') + '"><strong>' + pendCount + '</strong> pendientes</span>' +
+        '<span class="campus-kpi"><strong>' + approvedCount + '</strong> aprobadas</span>' +
+        '<button type="button" class="campus-cta" id="heroNewBtn">+ Registrar evento</button>' +
+      '</div>';
+  } else {
+    hero.innerHTML =
+      '<div class="campus-hero-copy">' +
+        '<div class="campus-hero-eyebrow"><span>Portal académico · Campus La Salle</span><span class="campus-role-pill">' + esc(p.label) + '</span></div>' +
+        '<h1 id="campus-title">Solicitar espacio</h1>' +
+        '<p>Verifica horarios disponibles y selecciona una franja en el calendario o la agenda para enviar tu solicitud.</p>' +
+      '</div>' +
+      '<div class="campus-hero-aside">' +
+        '<span class="campus-kpi"><strong>' + todayCount + '</strong> reservas hoy</span>' +
+        '<span class="campus-kpi"><strong>' + mineCount + '</strong> mis solicitudes</span>' +
+        '<button type="button" class="campus-cta" id="heroNewBtn">+ Nueva solicitud</button>' +
+      '</div>';
+  }
+
+  $('#heroNewBtn').onclick = () => openForm(roomFilter >= 0 ? roomFilter : 0, day >= todayStr ? day : todayStr, '', '');
+}
+
+/* ===== Layout de eventos superpuestos (estilo Google Calendar) ===== */
+function layoutOverlappingEvents(events) {
+  const sorted = events.slice().sort((a, b) => a.start.localeCompare(b.start) || b.end.localeCompare(a.end));
+  const items = sorted.map(r => ({
+    r,
+    s: toMin(r.start),
+    e: Math.max(toMin(r.end), toMin(r.start) + 25),
+    col: 0,
+    cols: 1
+  }));
+
+  // Agrupa eventos que se cruzan en clusters para repartir el ancho en sub-columnas
+  let cluster = [];
+  let clusterEnd = -1;
+
+  function flushCluster() {
+    if (!cluster.length) return;
+    const colEnds = [];
+    for (const item of cluster) {
+      let placed = -1;
+      for (let c = 0; c < colEnds.length; c++) {
+        if (colEnds[c] <= item.s) { placed = c; break; }
+      }
+      if (placed === -1) {
+        placed = colEnds.length;
+        colEnds.push(item.e);
+      } else {
+        colEnds[placed] = item.e;
+      }
+      item.col = placed;
+    }
+    const total = Math.max(1, colEnds.length);
+    for (const item of cluster) item.cols = total;
+    cluster = [];
+    clusterEnd = -1;
+  }
+
+  for (const item of items) {
+    if (cluster.length && item.s >= clusterEnd) flushCluster();
+    cluster.push(item);
+    if (item.e > clusterEnd) clusterEnd = item.e;
+  }
+  flushCluster();
+  return items;
+}
+
+/* ===== Vista Calendario (Semana + Agenda) y Tarjetas de Espacios ===== */
+function calendarSection(rows, days) {
+  const todayStr = dateNow();
+  return (
+    '<div class="cal-toolbar">' +
+      '<div class="cal-toolbar-group">' +
+        '<label class="cal-inline-field">Fecha<input id="day" type="date" value="' + day + '"></label>' +
+        '<label class="cal-inline-field">Espacio<select id="roomFilter"><option value="-1">Todos los espacios</option>' +
+          spaces.map((s, i) => '<option value="' + i + '"' + (roomFilter === i ? ' selected' : '') + '>' + esc(s.short) + '</option>').join('') +
+        '</select></label>' +
+      '</div>' +
+      '<div class="cal-toolbar-group">' +
+        '<div class="week-nav">' +
+          '<button type="button" data-nav="-1" aria-label="Anterior">◀</button>' +
+          '<button type="button" id="weekToday">Hoy</button>' +
+          '<button type="button" data-nav="1" aria-label="Siguiente">▶</button>' +
+        '</div>' +
+        '<div class="view-toggle" role="group" aria-label="Modo de visualización">' +
+          '<button type="button" data-view="semana" class="' + (view === 'semana' ? 'on' : '') + '">Semana</button>' +
+          '<button type="button" data-view="agenda" class="' + (view === 'agenda' ? 'on' : '') + '">Agenda</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="cal-meta-row">' +
+      '<p class="week-title">' + (view === 'semana' ? rangeLabel(days) : prettyDate(day)) + ' · Hora Arequipa (UTC−5)</p>' +
+      '<p class="cal-tip">' + (view === 'semana'
+        ? 'Haz clic o arrastra sobre un día libre para agendar · Clic en un evento para ver detalle'
+        : 'Selecciona una franja disponible para crear tu solicitud o haz clic en un evento') + '</p>' +
+    '</div>' +
+    (view === 'semana' ? weekGrid(rows, days, todayStr) : agendaBoard(rows, todayStr)) +
+    '<div class="legend">' +
+      '<span><i style="background:#dbeafe;border:1.5px solid #2563eb"></i>' + esc(spaces[0].short) + '</span>' +
+      '<span><i style="background:#ede9fe;border:1.5px solid #7c3aed"></i>' + esc(spaces[1].short) + '</span>' +
+      '<span><i style="background:#dcfce7;border:1.5px solid #16A34A"></i>' + esc(spaces[2].short) + '</span>' +
+      '<span><i style="background:#fff;border:1.5px dashed #b45309"></i>Pendiente</span>' +
+      '<span><i style="background:#fff;border:1.5px solid #0F2D6B"></i>Aprobada</span>' +
+    '</div>' +
+    spaceCardsSection(rows, todayStr)
+  );
+}
+
+function weekGrid(rows, days, todayStr) {
+  const totalHours = (H1 - H0) / 60;
+  const totalH = totalHours * HOUR_PX;
+  const nowInfo = timeNowParts();
+
+  const gutter = '<div class="gutter-col">' +
+    Array.from({ length: totalHours }, (_, k) =>
+      '<div class="gutter-hour" style="height:' + HOUR_PX + 'px">' + String(H0 / 60 + k).padStart(2, '0') + ':00</div>'
+    ).join('') +
+  '</div>';
+
+  const cols = days.map(ds => {
+    const isPast = ds < todayStr;
+    const isSel = ds === day;
+    const evs = rows.filter(r => active(r) && r.date === ds && (roomFilter < 0 || r.room === roomFilter));
+    const placed = layoutOverlappingEvents(evs);
+
+    const blocks = placed.map(item => {
+      const r = item.r;
+      const top = (toMin(r.start) - H0) / 60 * HOUR_PX + 1;
+      const h = Math.max(24, (toMin(r.end) - toMin(r.start)) / 60 * HOUR_PX - 3);
+      const wPct = 100 / item.cols;
+      const lPct = item.col * wPct;
+      return '<button type="button" class="ev room' + r.room + ' ' + r.status + '" data-ev-id="' + esc(r.id) + '" ' +
+        'title="' + esc(r.title + ' · ' + spaces[r.room].short + ' · ' + r.start + '–' + r.end + ' (' + r.status + ')') + '" ' +
+        'style="top:' + top.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px;left:calc(' + lPct.toFixed(2) + '% + 2px);width:calc(' + wPct.toFixed(2) + '% - 4px)">' +
+        '<b>' + esc(r.title) + '</b><small>' + r.start + '–' + r.end + ' · ' + esc(spaces[r.room].short) + '</small>' +
+      '</button>';
+    }).join('');
+
+    const nowLine = (ds === todayStr && nowInfo.total >= H0 && nowInfo.total <= H1)
+      ? '<div class="now-line" style="top:' + ((nowInfo.total - H0) / 60 * HOUR_PX).toFixed(1) + 'px"></div>'
+      : '';
+
+    return '<div class="day-col' + (isSel ? ' sel-day' : '') + (isPast ? ' past-day' : '') + '" data-col-date="' + ds + '" style="height:' + totalH + 'px;--hour-px:' + HOUR_PX + 'px">' +
+      nowLine +
+      '<div class="day-evs">' + blocks + '</div>' +
+    '</div>';
+  }).join('');
+
+  const head = '<div class="week-head"><div class="gutter">UTC−5</div>' + days.map(ds => {
+    const dt = parseD(ds);
+    const isT = ds === todayStr;
+    const isS = ds === day;
+    const isPast = ds < todayStr;
+    const wd = WDFULL[(dt.getDay() + 6) % 7];
+    return '<button type="button" class="day-head' + (isT ? ' today' : '') + (isS ? ' sel' : '') + (isPast ? ' past' : '') + '" data-date="' + ds + '" title="' + wd + ' ' + ds + '">' +
+      '<small>' + wd.slice(0, 3) + '</small><b>' + dt.getDate() + '</b>' +
+    '</button>';
+  }).join('') + '</div>';
+
+  return '<div class="week-shell"><div class="week-grid">' + head + '<div class="week-cols">' + gutter + cols + '</div></div></div>';
+}
+
+function agendaBoard(rows, todayStr) {
+  const dayEvents = rows
+    .filter(r => active(r) && r.date === day && (roomFilter < 0 || r.room === roomFilter))
+    .sort((a, b) => a.start.localeCompare(b.start));
+
+  const canBook = day >= todayStr;
+  // Construye línea de tiempo intercalando eventos y franjas libres
+  const timeline = [];
+  let cursor = H0;
+  for (const r of dayEvents) {
+    const s = Math.max(H0, toMin(r.start));
+    const e = Math.min(H1, toMin(r.end));
+    if (s > cursor + 29) {
+      timeline.push({ kind: 'free', start: cursor, end: s });
+    }
+    timeline.push({ kind: 'event', r });
+    if (e > cursor) cursor = e;
+  }
+  if (cursor < H1 - 29) {
+    timeline.push({ kind: 'free', start: cursor, end: H1 });
+  }
+
+  const itemsHtml = timeline.map(slot => {
+    if (slot.kind === 'free') {
+      const sStr = fromMin(slot.start);
+      const suggestEnd = fromMin(Math.min(slot.end, slot.start + 60));
+      return '<div class="agenda-slot is-free">' +
+        '<span class="agenda-slot-time">' + sStr + ' – ' + fromMin(slot.end) + '</span>' +
+        '<div class="agenda-slot-info"><strong>Franja disponible</strong><small>' + fmtDuration(slot.end - slot.start) + ' libres para agendar</small></div>' +
+        (canBook ? '<button type="button" class="secondary btn-sm" data-agenda-book="' + day + '|' + sStr + '|' + suggestEnd + '">+ Reservar franja</button>' : '<span class="muted">Fecha pasada</span>') +
+      '</div>';
+    }
+    const r = slot.r;
+    return '<div class="agenda-slot is-event room' + r.room + '" data-ev-id="' + esc(r.id) + '" role="button" tabindex="0">' +
+      '<span class="agenda-slot-time">' + r.start + ' – ' + r.end + '</span>' +
+      '<div class="agenda-slot-info"><strong>' + esc(r.title) + '</strong><small>' + esc(spaces[r.room].name) + ' · ' + esc(r.requester || r.role) + ' · ' + r.count + ' pers.</small></div>' +
+      '<span class="pill ' + (r.status === 'Pendiente' ? 'pending' : '') + '">' + esc(r.status) + '</span>' +
+    '</div>';
+  }).join('');
+
+  return '<div class="agenda-board">' +
+    '<div class="agenda-head">' +
+      '<h3>' + esc(prettyDate(day)) + '</h3>' +
+      (canBook ? '<button type="button" class="primary btn-sm" id="agendaAddBtn">+ Agendar en este día</button>' : '<span class="pill neutral">Fecha anterior a hoy</span>') +
+    '</div>' +
+    '<div class="agenda-timeline">' + itemsHtml + '</div>' +
+  '</div>';
+}
+
+/* Tarjetas de espacios SIN imagen previa */
+function spaceCardsSection(rows, todayStr) {
+  const canBook = day >= todayStr;
+  const visibleSpaces = spaces.map((s, i) => ({ s, i })).filter(x => roomFilter < 0 || roomFilter === x.i);
+
+  return '<section class="spaces-section" aria-label="Tarjetas de solicitud por espacio">' +
+    '<div class="spaces-section-head">' +
+      '<h2>Tarjetas de solicitud por espacio</h2>' +
+      '<span>Disponibilidad para el ' + esc(prettyDate(day)) + '</span>' +
+    '</div>' +
+    '<div class="spaces-grid">' +
+      visibleSpaces.map(({ s, i }) => {
+        const busy = rows.filter(r => active(r) && r.room === i && r.date === day).sort((a, b) => a.start.localeCompare(b.start));
+        return '<article class="space-card room' + i + '">' +
+          '<div class="space-card-top">' +
+            '<h3>' + esc(s.name) + '</h3>' +
+            '<span class="cap-badge">' + (s.cap ? s.cap + ' pers.' : 'Aforo abierto') + '</span>' +
+          '</div>' +
+          '<p class="space-desc">' + esc(s.use) + '</p>' +
+          '<div class="space-slots">' +
+            (busy.length
+              ? busy.map(r => '<span class="space-slot-chip">' + r.start + '–' + r.end + ' · ' + esc(r.status) + '</span>').join('')
+              : '<span class="space-slot-chip free">Disponible todo el día</span>') +
+          '</div>' +
+          '<div class="space-card-foot">' +
+            '<small class="muted">' + (busy.length ? busy.length + ' reserva(s) ese día' : 'Sin cruces registrados') + '</small>' +
+            (canBook
+              ? '<button type="button" class="primary btn-sm" data-room="' + i + '">' + (isAdmin() ? 'Agendar' : 'Solicitar') + '</button>'
+              : '<small class="muted">Fecha pasada</small>') +
+          '</div>' +
+        '</article>';
+      }).join('') +
+    '</div>' +
+  '</section>';
+}
+
+/* ===== Vista: Mis solicitudes (Solicitante) ===== */
+function myRequestsSection(rows) {
+  const mine = rows.filter(r => r.owner === personaId);
+  if (!mine.length) {
+    return '<div class="card"><h3>Aún no tienes solicitudes registradas</h3><p class="muted">Selecciona un área libre en el calendario de Disponibilidad o usa el botón “+ Nueva solicitud”.</p></div>';
+  }
+  return '<div class="records-list">' + mine.map(r => recordCardHtml(r, false, rows)).join('') + '</div>';
+}
+
+/* ===== Vista: Pendientes por revisar (Administrador) ===== */
+function adminPendingSection(rows) {
+  const pend = rows.filter(r => r.status === 'Pendiente').sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+  return adminMetricsHtml(rows) +
+    (pend.length
+      ? '<div class="records-list">' + pend.map(r => recordCardHtml(r, true, rows)).join('') + '</div>'
+      : '<div class="card"><h3>Bandeja al día</h3><p class="muted">No hay solicitudes pendientes por revisar en este momento.</p></div>');
+}
+
+/* ===== Vista: Historial completo (Administrador) ===== */
+function adminHistorySection(rows) {
+  const q = histQuery.trim().toLowerCase();
+  const filtered = rows.filter(r => {
+    if (histStatus !== 'ALL' && r.status !== histStatus) return false;
+    if (histRoom >= 0 && r.room !== histRoom) return false;
+    if (histRole !== 'ALL' && r.role !== histRole) return false;
+    if (q) {
+      const hay = (r.title + ' ' + (r.requester || '') + ' ' + r.kind + ' ' + spaces[r.room].name).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => (b.date + b.start).localeCompare(a.date + a.start));
+
+  return adminMetricsHtml(rows) +
+    '<div class="filter-bar">' +
+      '<input type="search" id="histQuery" placeholder="Buscar por evento o solicitante…" value="' + esc(histQuery) + '">' +
+      '<select id="histStatus">' +
+        '<option value="ALL"' + (histStatus === 'ALL' ? ' selected' : '') + '>Todos los estados</option>' +
+        ['Pendiente','Aprobada','Rechazada','Cancelada'].map(s => '<option value="' + s + '"' + (histStatus === s ? ' selected' : '') + '>' + s + '</option>').join('') +
+      '</select>' +
+      '<select id="histRoom">' +
+        '<option value="-1"' + (histRoom < 0 ? ' selected' : '') + '>Todos los espacios</option>' +
+        spaces.map((s, i) => '<option value="' + i + '"' + (histRoom === i ? ' selected' : '') + '>' + esc(s.short) + '</option>').join('') +
+      '</select>' +
+      '<select id="histRole">' +
+        '<option value="ALL"' + (histRole === 'ALL' ? ' selected' : '') + '>Todos los perfiles</option>' +
+        ['Estudiante','Docente','Área administrativa'].map(rl => '<option value="' + rl + '"' + (histRole === rl ? ' selected' : '') + '>' + rl + '</option>').join('') +
+      '</select>' +
+    '</div>' +
+    (filtered.length
+      ? '<div class="history-table-wrap"><table class="history-table"><thead><tr>' +
+          '<th>Evento y solicitante</th><th>Espacio</th><th>Fecha y horario</th><th>Aforo / Equipo</th><th>Estado</th><th>Acción</th>' +
+        '</tr></thead><tbody>' +
+        filtered.map(r => {
+          const pillCls = r.status === 'Pendiente' ? 'pending' : (r.status === 'Aprobada' ? '' : (r.status === 'Cancelada' ? 'neutral' : 'off'));
+          return '<tr>' +
+            '<td><strong>' + esc(r.title) + '</strong><br><small class="muted">' + esc(r.requester || r.role) + ' · ' + esc(r.role) + ' · ' + esc(r.kind) + '</small></td>' +
+            '<td>' + esc(spaces[r.room].short) + '</td>' +
+            '<td><b>' + esc(r.date) + '</b><br><small>' + esc(r.start + ' – ' + r.end) + '</small></td>' +
+            '<td>' + r.count + ' pers.<br><small class="muted">' + esc((r.equipment || []).join(', ') || 'Sin equipo') + '</small></td>' +
+            '<td><span class="pill ' + pillCls + '">' + esc(r.status) + '</span>' +
+              (r.createdAt ? '<br><small class="muted">Reg: ' + esc(r.createdAt) + '</small>' : '') +
+              (r.reason ? '<br><small style="color:#991b1b">' + esc(r.reason) + '</small>' : '') +
+            '</td>' +
+            '<td><div style="display:flex;gap:5px;flex-wrap:wrap">' +
+              '<button type="button" class="secondary btn-sm" data-ev-id="' + esc(r.id) + '">Ver</button>' +
+              (r.status === 'Pendiente'
+                ? (future(r) ? '<button type="button" class="btn-sm btn-approve" data-act="Aprobada" data-id="' + esc(r.id) + '">Aprobar</button>' : '') +
+                  '<button type="button" class="btn-sm btn-reject" data-act="Rechazada" data-id="' + esc(r.id) + '">Rechazar</button>'
+                : '') +
+            '</div></td>' +
+          '</tr>';
+        }).join('') +
+        '</tbody></table></div>'
+      : '<div class="card"><p class="muted">Ninguna solicitud coincide con los filtros aplicados.</p></div>');
+}
+
+function adminMetricsHtml(rows) {
+  const pend = rows.filter(r => r.status === 'Pendiente').length;
+  const appr = rows.filter(r => r.status === 'Aprobada').length;
+  const rej = rows.filter(r => r.status === 'Rechazada' || r.status === 'Cancelada').length;
+  return '<div class="admin-metrics">' +
+    '<div class="metric-box is-warn"><small>Pendientes</small><strong>' + pend + '</strong></div>' +
+    '<div class="metric-box is-ok"><small>Aprobadas</small><strong>' + appr + '</strong></div>' +
+    '<div class="metric-box is-bad"><small>Rechazadas / Canc.</small><strong>' + rej + '</strong></div>' +
+    '<div class="metric-box"><small>Total histórico</small><strong>' + rows.length + '</strong></div>' +
+  '</div>';
+}
+
+function recordCardHtml(r, adminActions, allRows) {
+  const pillCls = r.status === 'Pendiente' ? 'pending' : (r.status === 'Aprobada' ? '' : (r.status === 'Cancelada' ? 'neutral' : 'off'));
+  const hasConflict = adminActions && r.status === 'Pendiente' && allRows.some(x => x.id !== r.id && x.status === 'Aprobada' && clash(x, r));
+  return '<article class="record-card status-' + esc(r.status) + '">' +
+    '<div class="record-top"><h3>' + esc(r.title) + '</h3><span class="pill ' + pillCls + '">' + esc(r.status) + '</span></div>' +
+    '<div class="record-grid">' +
+      '<span><b>Espacio:</b> ' + esc(spaces[r.room].name) + '</span>' +
+      '<span><b>Fecha:</b> ' + esc(r.date) + ' · ' + esc(r.start + ' – ' + r.end) + '</span>' +
+      '<span><b>Solicitante:</b> ' + esc(r.requester || r.role) + ' (' + esc(r.role) + ')</span>' +
+      '<span><b>Actividad:</b> ' + esc(r.kind) + ' · ' + r.count + ' asistentes</span>' +
+    '</div>' +
+    '<div class="record-meta">Equipamiento: ' + esc((r.equipment || []).join(', ') || 'Ninguno') + (r.createdAt ? ' · Registrado: ' + esc(r.createdAt) : '') + '</div>' +
+    (hasConflict ? '<div class="record-clash-warn">⚠ Conflicto detectado: coincide con una reserva ya aprobada en el mismo espacio.</div>' : '') +
+    (r.reason ? '<p class="record-reason"><b>Motivo:</b> ' + esc(r.reason) + '</p>' : '') +
+    '<div class="actions">' +
+      (adminActions && r.status === 'Pendiente'
+        ? (future(r) && !hasConflict ? '<button type="button" class="btn-sm btn-approve" data-id="' + esc(r.id) + '" data-act="Aprobada">Aprobar solicitud</button>' : '') +
+          '<button type="button" class="btn-sm btn-reject" data-id="' + esc(r.id) + '" data-act="Rechazada">Rechazar</button>'
+        : '') +
+      (!adminActions && active(r) && future(r)
+        ? '<button type="button" class="secondary btn-sm" data-id="' + esc(r.id) + '" data-act="Cancelada">Cancelar solicitud</button>'
+        : '') +
+    '</div>' +
+  '</article>';
+}
+
+/* ===== Interacción drag-to-select (estilo Google Calendar) ===== */
+function bindWeekDrag(rows) {
+  const todayStr = dateNow();
+  main.querySelectorAll('.day-col').forEach(col => {
+    const colDate = col.dataset.colDate;
+
+    col.addEventListener('pointerdown', e => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.target.closest('.ev')) return;
+      if (colDate < todayStr) {
+        notice = 'No es posible agendar en fechas pasadas. Selecciona hoy o un día futuro.';
+        render();
+        return;
+      }
+
+      e.preventDefault();
+      col.setPointerCapture(e.pointerId);
+      const rect = col.getBoundingClientRect();
+
+      const yToMin = clientY => {
+        const relY = Math.max(0, Math.min(rect.height, clientY - rect.top));
+        const raw = H0 + (relY / HOUR_PX) * 60;
+        return Math.max(H0, Math.min(H1, Math.floor(raw / STEP_MIN) * STEP_MIN));
+      };
+
+      const anchorMin = Math.min(H1 - STEP_MIN, yToMin(e.clientY));
+      let moved = false;
+      let startM = anchorMin;
+      let endM = Math.min(H1, anchorMin + 60);
+
+      const preview = document.createElement('div');
+      preview.className = 'drag-preview';
+      col.appendChild(preview);
+
+      const paintPreview = () => {
+        const top = (startM - H0) / 60 * HOUR_PX;
+        const h = Math.max(22, (endM - startM) / 60 * HOUR_PX);
+        preview.style.top = top.toFixed(1) + 'px';
+        preview.style.height = h.toFixed(1) + 'px';
+
+        const probe = { room: roomFilter, date: colDate, start: fromMin(startM), end: fromMin(endM) };
+        const hasClash = roomFilter >= 0 && rows.some(x => active(x) && clash(x, probe));
+        preview.classList.toggle('is-conflict', hasClash);
+        preview.innerHTML = (hasClash ? 'Cruce de horario' : (isAdmin() ? 'Nuevo evento' : 'Nueva solicitud')) +
+          '<small>' + fromMin(startM) + ' – ' + fromMin(endM) + ' (' + fmtDuration(endM - startM) + ')</small>';
+      };
+      paintPreview();
+
+      const onMove = ev => {
+        if (Math.abs(ev.clientY - e.clientY) > 6) moved = true;
+        const curMin = yToMin(ev.clientY);
+        if (curMin >= anchorMin) {
+          startM = anchorMin;
+          endM = Math.min(H1, Math.max(anchorMin + STEP_MIN, curMin + STEP_MIN));
+        } else {
+          startM = curMin;
+          endM = Math.min(H1, anchorMin + STEP_MIN);
+        }
+        paintPreview();
+      };
+
+      const finish = cancelled => {
+        col.removeEventListener('pointermove', onMove);
+        col.removeEventListener('pointerup', onUp);
+        col.removeEventListener('pointercancel', onCancel);
+        preview.remove();
+        if (cancelled) return;
+        if (!moved) {
+          startM = anchorMin;
+          endM = Math.min(H1, anchorMin + 60);
+        }
+        day = colDate;
+        openForm(roomFilter >= 0 ? roomFilter : 0, colDate, fromMin(startM), fromMin(endM));
+      };
+
+      const onUp = () => finish(false);
+      const onCancel = () => finish(true);
+
+      col.addEventListener('pointermove', onMove);
+      col.addEventListener('pointerup', onUp);
+      col.addEventListener('pointercancel', onCancel);
+    });
+  });
+}
+
+/* ===== Modales: Nueva solicitud, Detalle de evento y Decisión ===== */
+function openForm(roomIdx, presetDate, presetStart, presetEnd) {
+  const p = getPersona();
+  const pd = presetDate || dateNow();
+  const ps = presetStart || '09:00';
+  const pe = presetEnd || '10:00';
+  const spaceObj = spaces[roomIdx] || spaces[0];
+
+  dlg.innerHTML =
+    '<form id="request">' +
+      '<div class="dlg-head"><h2>' + (p.isAdmin ? 'Registrar evento / bloqueo' : 'Nueva solicitud de espacio') + '</h2>' +
+      '<button type="button" class="dlg-close" id="closeX" aria-label="Cerrar">✕</button></div>' +
+      '<label>Espacio<select name="room" id="roomSel">' +
+        spaces.map((s, k) => '<option value="' + k + '"' + (k === roomIdx ? ' selected' : '') + '>' + esc(s.name) + (s.cap ? ' (' + s.cap + ' pers.)' : ' (Aforo abierto)') + '</option>').join('') +
+      '</select></label>' +
+      '<div style="height:10px"></div>' +
+      '<div class="formgrid">' +
+        '<label>Nombre del evento<input name="title" required maxlength="100" placeholder="Ej. Taller de UX" autofocus></label>' +
+        '<label>Solicitante<input name="requester" required maxlength="80" value="' + esc(p.requesterName) + '"></label>' +
+        '<label>Fecha<input name="date" type="date" min="' + dateNow() + '" value="' + pd + '" required></label>' +
+        '<label>Perfil solicitante<select name="role">' +
+          ['Estudiante','Docente','Área administrativa'].map(rl => '<option' + (rl === p.defaultRole ? ' selected' : '') + '>' + rl + '</option>').join('') +
+        '</select></label>' +
+        '<label>Hora de inicio<input type="time" name="start" min="07:00" max="21:30" value="' + ps + '" required></label>' +
+        '<label>Hora de fin<input type="time" name="end" min="07:30" max="22:00" value="' + pe + '" required></label>' +
+        '<label>Tipo de actividad<select name="kind">' +
+          ['Charla','Taller','Ponencia','Conferencia','Ceremonia','Hackatón','Feria','Activación','Reunión'].map(k => '<option>' + k + '</option>').join('') +
+        '</select></label>' +
+        '<label>Asistentes estimados<input id="countIn" type="number" name="count" min="1" ' + (spaceObj.cap ? 'max="' + spaceObj.cap + '"' : '') + ' placeholder="' + (spaceObj.cap ? 'Máx. ' + spaceObj.cap : 'Sin límite fijo') + '" required></label>' +
+      '</div>' +
+      '<fieldset><legend>Equipamiento requerido</legend>' +
+        ['Proyector','Micrófono','Sonido','Mesas','Sillas'].map(k => '<label><input type="checkbox" name="equipment" value="' + k + '">' + k + '</label>').join('') +
+      '</fieldset>' +
+      '<small class="muted">' + (p.isAdmin
+        ? 'Como administrador, este evento quedará aprobado automáticamente y bloqueará el horario.'
+        : 'Horario de Arequipa (UTC−5). La franja queda reservada temporalmente mientras el administrador revisa tu solicitud.') + '</small>' +
+      '<p class="feedback" role="alert"></p>' +
+      '<div class="actions"><button class="primary">' + (p.isAdmin ? 'Guardar y aprobar' : 'Enviar solicitud') + '</button><button type="button" class="secondary" id="close">Cancelar</button></div>' +
+    '</form>';
+
+  dlg.showModal();
+  $('#close').onclick = () => dlg.close();
+  $('#closeX').onclick = () => dlg.close();
+  $('#roomSel').onchange = e => {
+    const cap = spaces[+e.target.value].cap;
+    const c = $('#countIn');
+    if (cap) { c.max = cap; c.placeholder = 'Máx. ' + cap; }
+    else { c.removeAttribute('max'); c.placeholder = 'Sin límite fijo'; }
+  };
+
+  $('#request').onsubmit = async e => {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    const nowT = timeNowParts();
+    const r = {
+      id: (crypto.randomUUID ? crypto.randomUUID() : 'req-' + Date.now()),
+      title: String(data.get('title') || '').trim(),
+      requester: String(data.get('requester') || '').trim() || p.requesterName,
+      room: Number(data.get('room')),
+      date: String(data.get('date') || ''),
+      start: String(data.get('start') || ''),
+      end: String(data.get('end') || ''),
+      role: String(data.get('role') || p.defaultRole),
+      kind: String(data.get('kind') || 'Charla'),
+      count: Number(data.get('count')),
+      equipment: data.getAll('equipment'),
+      status: p.isAdmin ? 'Aprobada' : 'Pendiente',
+      owner: personaId,
+      createdAt: dateNow() + ' ' + fromMin(nowT.total),
+      reviewedBy: p.isAdmin ? p.requesterName : '',
+      reason: ''
+    };
+
+    await mutate(rows => {
+      if (!r.title) throw Error('Ingresa el nombre del evento.');
+      if (r.start < '07:00' || r.end > '22:00') throw Error('El horario debe estar entre 07:00 y 22:00.');
+      if (r.end <= r.start) throw Error('La hora de fin debe ser posterior a la hora de inicio.');
+      if (!future(r)) throw Error('Selecciona una fecha y hora futuras (hora de Arequipa).');
+      const cap = spaces[r.room].cap;
+      if (!Number.isSafeInteger(r.count) || r.count < 1 || (cap && r.count > cap)) {
+        throw Error(cap ? 'El aforo supera la capacidad del espacio (' + cap + ' personas).' : 'Indica un número válido de asistentes.');
+      }
+      if (rows.some(x => active(x) && clash(x, r))) {
+        throw Error('Este horario se cruza con otra reserva activa en ' + spaces[r.room].short + '. Elige otro bloque.');
+      }
+      rows.unshift(r);
+    }, p.isAdmin ? 'Evento registrado y aprobado en el calendario.' : 'Solicitud enviada. Puedes ver su estado en Mis solicitudes.', () => {
+      day = r.date;
+      weekOffset = 0;
+      if (!p.isAdmin) tab = 1;
+    });
+  };
+}
+
+function openEventDetail(id) {
+  const rows = readRows();
+  const r = rows.find(x => x.id === id);
+  if (!r) return;
+  const pillCls = r.status === 'Pendiente' ? 'pending' : (r.status === 'Aprobada' ? '' : (r.status === 'Cancelada' ? 'neutral' : 'off'));
+  const canAdminDecide = isAdmin() && r.status === 'Pendiente';
+  const canCancel = !isAdmin() && r.owner === personaId && active(r) && future(r);
+
+  dlg.innerHTML =
+    '<div>' +
+      '<div class="dlg-head"><div><h2>' + esc(r.title) + '</h2><span class="pill ' + pillCls + '" style="margin-top:6px">' + esc(r.status) + '</span></div>' +
+      '<button type="button" class="dlg-close" id="closeX" aria-label="Cerrar">✕</button></div>' +
+      '<div class="detail-rows">' +
+        '<div class="detail-row"><span>Espacio</span><span>' + esc(spaces[r.room].name) + '</span></div>' +
+        '<div class="detail-row"><span>Fecha y horario</span><span>' + esc(prettyDate(r.date)) + ' · ' + esc(r.start + ' – ' + r.end) + '</span></div>' +
+        '<div class="detail-row"><span>Solicitante</span><span>' + esc(r.requester || r.role) + ' (' + esc(r.role) + ')</span></div>' +
+        '<div class="detail-row"><span>Actividad y aforo</span><span>' + esc(r.kind) + ' · ' + r.count + ' asistentes</span></div>' +
+        '<div class="detail-row"><span>Equipamiento</span><span>' + esc((r.equipment || []).join(', ') || 'Ninguno') + '</span></div>' +
+        (r.createdAt ? '<div class="detail-row"><span>Registrado</span><span>' + esc(r.createdAt) + '</span></div>' : '') +
+        (r.reviewedBy ? '<div class="detail-row"><span>Revisado por</span><span>' + esc(r.reviewedBy) + '</span></div>' : '') +
+      '</div>' +
+      (r.reason ? '<p class="record-reason"><b>Motivo:</b> ' + esc(r.reason) + '</p>' : '') +
+      '<div class="actions">' +
+        (canAdminDecide && future(r) ? '<button type="button" class="btn-sm btn-approve" id="detApprove">Aprobar</button>' : '') +
+        (canAdminDecide ? '<button type="button" class="btn-sm btn-reject" id="detReject">Rechazar</button>' : '') +
+        (canCancel ? '<button type="button" class="secondary btn-sm" id="detCancel">Cancelar solicitud</button>' : '') +
+        '<button type="button" class="secondary btn-sm" id="close">Cerrar</button>' +
+      '</div>' +
+    '</div>';
+
+  dlg.showModal();
+  $('#close').onclick = () => dlg.close();
+  $('#closeX').onclick = () => dlg.close();
+  if ($('#detApprove')) $('#detApprove').onclick = () => openDecision(r.id, 'Aprobada');
+  if ($('#detReject')) $('#detReject').onclick = () => openDecision(r.id, 'Rechazada');
+  if ($('#detCancel')) $('#detCancel').onclick = () => openDecision(r.id, 'Cancelada');
+}
+
+function openDecision(id, status) {
+  const target = readRows().find(x => x.id === id);
+  if (!target) return;
+  const titles = { Aprobada: 'Aprobar solicitud', Rechazada: 'Rechazar solicitud', Cancelada: 'Cancelar solicitud' };
+
+  dlg.innerHTML =
+    '<form id="decision">' +
+      '<div class="dlg-head"><h2>' + titles[status] + '</h2><button type="button" class="dlg-close" id="closeX" aria-label="Cerrar">✕</button></div>' +
+      '<p><b>' + esc(target.title) + '</b><br><small class="muted">' + esc(spaces[target.room].short) + ' · ' + esc(target.date) + ' · ' + esc(target.start + '–' + target.end) + '</small></p>' +
+      (status === 'Rechazada' ? '<label>Motivo del rechazo<textarea required name="reason" rows="3" maxlength="220" placeholder="Explica brevemente el motivo para informar al solicitante"></textarea></label>' : '') +
+      '<p class="feedback" role="alert"></p>' +
+      '<div class="actions"><button class="' + (status === 'Aprobada' ? 'btn-sm btn-approve' : (status === 'Rechazada' ? 'btn-sm btn-reject' : 'primary')) + '">Confirmar</button><button type="button" class="secondary" id="close">Volver</button></div>' +
+    '</form>';
+
+  if (!dlg.open) dlg.showModal();
+  $('#close').onclick = () => dlg.close();
+  $('#closeX').onclick = () => dlg.close();
+
+  $('#decision').onsubmit = async e => {
+    e.preventDefault();
+    const reason = String(new FormData(e.target).get('reason') || '').trim();
+    await mutate(rows => {
+      const r = rows.find(x => x.id === id);
+      if (!r || !active(r) || (status !== 'Cancelada' && r.status !== 'Pendiente')) {
+        throw Error('La solicitud ya cambió de estado.');
+      }
+      if (status === 'Rechazada' && !reason) throw Error('Indica el motivo del rechazo.');
+      if (status === 'Aprobada' && (!future(r) || rows.some(x => x.id !== id && x.status === 'Aprobada' && clash(x, r)))) {
+        throw Error('El horario ya no está disponible o se cruza con otra reserva aprobada.');
+      }
+      r.status = status;
+      r.reason = reason;
+      if (isAdmin()) r.reviewedBy = getPersona().requesterName;
+    }, 'Solicitud actualizada: ' + status + '.');
+  };
+}
+
+async function mutate(update, message, after) {
+  const save = () => {
+    const rows = readRows();
+    update(rows);
+    saveRows(rows);
+  };
+  try {
+    if (navigator.locks) await navigator.locks.request(STORAGE_KEY, save);
+    else save();
+    after?.();
+    dlg.close();
+    notice = message;
+    renderNav();
+    render();
+  } catch (err) {
+    const fb = dlg.querySelector('.feedback');
+    if (fb) fb.textContent = err.message;
+  }
+}
+
+/* ===== Render principal ===== */
+function render() {
+  const isSpaces = page === 'Solicitar espacio';
+  main.classList.toggle('campus-page', isSpaces);
+  if (!isSpaces && unmountCampus) {
+    unmountCampus();
+    unmountCampus = undefined;
+  }
+
+  if (page === 'Inicio') {
+    main.innerHTML = dashboard();
+    return;
+  }
+
+  if (!isSpaces) {
+    const grp = groups.Estudiante.includes(page) ? 'Estudiante' : 'Recursos';
+    const title = '<div class="sub"><small class="crumb">Portal académico / ' + grp + '</small><h1>' + esc(page) + '</h1></div>';
+    main.innerHTML = title + '<p class="muted">Vista informativa del portal · ' + esc(getPersona().label) + '</p>' +
+      (/notas|calificaciones/i.test(page) ? grades() : page.includes('pagos') ? pay() : page.includes('Horario') ? schedule : '<div class="card">Sección del portal académico en modo de muestra.</div>');
+    return;
+  }
+
+  const rows = readRows();
+  if (!unmountCampus) {
+    main.innerHTML = campusModuleShell();
+    unmountCampus = window.mountCampusParallax(main.querySelector('.campus-module'));
+  }
+
+  renderHero(rows);
+
+  const days = weekDaysList();
+  const pendCount = rows.filter(r => r.status === 'Pendiente').length;
+  const mineCount = rows.filter(r => r.owner === personaId).length;
+  const adminMode = isAdmin();
+
+  const tabsDef = adminMode
+    ? [
+        { label: 'Pendientes', count: pendCount, warn: pendCount > 0 },
+        { label: 'Calendario global' },
+        { label: 'Historial completo', count: rows.length }
+      ]
+    : [
+        { label: 'Disponibilidad' },
+        { label: 'Mis solicitudes', count: mineCount }
+      ];
+
+  if (tab >= tabsDef.length) tab = 0;
+
+  let bodyHtml = '';
+  if (adminMode) {
+    bodyHtml = tab === 0 ? adminPendingSection(rows) : (tab === 1 ? calendarSection(rows, days) : adminHistorySection(rows));
+  } else {
+    bodyHtml = tab === 0 ? calendarSection(rows, days) : myRequestsSection(rows);
+  }
+
+  $('#reservation-panel').innerHTML =
+    '<div class="panel-bar">' +
+      '<div class="panel-tabs" role="tablist">' +
+        tabsDef.map((t, i) =>
+          '<button type="button" role="tab" aria-selected="' + (i === tab) + '" class="' + (i === tab ? 'sel' : '') + '" data-tab="' + i + '">' +
+            esc(t.label) +
+            (typeof t.count === 'number' ? '<span class="tab-count' + (t.warn ? ' warn' : '') + '">' + t.count + '</span>' : '') +
+          '</button>'
+        ).join('') +
+      '</div>' +
+      '<div class="panel-bar-right">' +
+        '<span class="role-hint"><i class="role-hint-dot' + (adminMode ? ' admin' : '') + '"></i>' + esc(getPersona().label) + '</span>' +
+      '</div>' +
+    '</div>' +
+    (notice ? '<div role="status" class="notice"><span>' + esc(notice) + '</span><button type="button" id="dismissNotice" aria-label="Cerrar aviso">✕</button></div>' : '') +
+    bodyHtml;
+
+  if ($('#dismissNotice')) $('#dismissNotice').onclick = () => { notice = ''; render(); };
+  main.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = +b.dataset.tab; notice = ''; render(); });
+
+  const showingCalendar = (!adminMode && tab === 0) || (adminMode && tab === 1);
+  if (showingCalendar) {
+    $('#day').onchange = e => { if (e.target.value) { day = e.target.value; weekOffset = 0; render(); } };
+    $('#roomFilter').onchange = e => { roomFilter = +e.target.value; render(); };
+    main.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { view = b.dataset.view; render(); });
+    main.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => {
+      const step = +b.dataset.nav;
+      if (view === 'semana') weekOffset += step;
+      else { day = fmtD(addDays(parseD(day), step)); weekOffset = 0; }
+      render();
+    });
+    $('#weekToday').onclick = () => { day = dateNow(); weekOffset = 0; render(); };
+    main.querySelectorAll('[data-room]').forEach(b => b.onclick = () => openForm(+b.dataset.room, day, '', ''));
+    main.querySelectorAll('.day-head').forEach(b => b.onclick = () => { day = b.dataset.date; render(); });
+    if ($('#agendaAddBtn')) $('#agendaAddBtn').onclick = () => openForm(roomFilter >= 0 ? roomFilter : 0, day, '09:00', '10:00');
+    main.querySelectorAll('[data-agenda-book]').forEach(b => b.onclick = () => {
+      const [dt, s, en] = b.dataset.agendaBook.split('|');
+      openForm(roomFilter >= 0 ? roomFilter : 0, dt, s, en);
+    });
+    if (view === 'semana') bindWeekDrag(rows);
+  }
+
+  if (adminMode && tab === 2) {
+    const qIn = $('#histQuery');
+    if (qIn) {
+      qIn.oninput = e => {
+        histQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const nextIn = $('#histQuery');
+        if (nextIn) { nextIn.focus(); nextIn.setSelectionRange(pos, pos); }
+      };
+    }
+    if ($('#histStatus')) $('#histStatus').onchange = e => { histStatus = e.target.value; render(); };
+    if ($('#histRoom')) $('#histRoom').onchange = e => { histRoom = +e.target.value; render(); };
+    if ($('#histRole')) $('#histRole').onchange = e => { histRole = e.target.value; render(); };
+  }
+
+  main.querySelectorAll('[data-ev-id]').forEach(el => {
+    el.onclick = e => { e.stopPropagation(); openEventDetail(el.dataset.evId); };
+  });
+  main.querySelectorAll('[data-act]').forEach(b => {
+    b.onclick = () => openDecision(b.dataset.id, b.dataset.act);
+  });
+}
+
+window.addEventListener('storage', e => {
+  if (e.key === STORAGE_KEY && page === 'Solicitar espacio') {
+    renderNav();
+    render();
+  }
+});
+
+renderProfile();
+renderNav();
+render();
+</script>
+</body>
+</html>

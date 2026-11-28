@@ -1,0 +1,21 @@
+# Parmenia — Portal de Espacios | Universidad La Salle Arequipa
+
+Portal web para consulta de disponibilidad y solicitud de espacios
+(Auditorio Benito Campos, Auditorio Ludolfo Ojeda y Área Verde).
+
+## Estructura
+
+- `Portal-Parmenia.html` — portal principal (Disponibilidad / Mis solicitudes / Administración)
+- `campus-parallax.js` / `campus-parallax.css` — escena parallax del campus (20 capas)
+- `imagenes/` — capas PNG del parallax
+- `portal-espacios/` — variante embebible del portal (`dist/index.html`)
+
+## Uso local
+
+Abrir `Portal-Parmenia.html` en el navegador. Sin build ni dependencias.
+
+Reservas en `localStorage` (`parmenia-reservas-v1`).
+
+## Datos de prueba
+
+Botón de reinicio en la barra superior restaura el estado inicial.
