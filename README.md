@@ -3,6 +3,12 @@
 Portal web para consulta de disponibilidad y solicitud de espacios
 (Auditorio Benito Campos, Auditorio Ludolfo Ojeda y Área Verde).
 
+## Demostración
+
+<video src="demostracion-parmenia-espacios.mp4" controls width="100%"></video>
+
+> Si el reproductor no carga, [ver/descargar el video](demostracion-parmenia-espacios.mp4).
+
 ## Estructura
 
 - `Portal-Parmenia.html` — portal principal (Disponibilidad / Mis solicitudes / Administración)
