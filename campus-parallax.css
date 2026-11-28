@@ -1,0 +1,84 @@
+.campus-page {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+.campus-module {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  --portal-header: 77px;
+  min-height: calc(100dvh - var(--portal-header));
+  background: #78aee0;
+}
+.campus-scene,
+.campus-content {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.campus-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, #091e2c9c, #091e2c14 76%);
+  pointer-events: none;
+}
+.campus-scene {
+  position: sticky;
+  top: var(--portal-header);
+  align-self: start;
+  height: calc(100dvh - var(--portal-header));
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+.campus-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(108cqw, 192cqh);
+  aspect-ratio: 2812 / 1580;
+  transform: translate(-50%, -50%);
+}
+.campus-layer {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+  transform: translate3d(var(--shift-x, 0px), var(--shift-y, 0px), 0);
+}
+.campus-content {
+  position: relative;
+  width: 100%;
+  max-width: 1260px;
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 72px);
+}
+.campus-caption {
+  color: white;
+  margin-bottom: 24px;
+  text-shadow: 0 1px 6px #091e2c;
+}
+.campus-caption .crumb { color: #e0eef7; }
+.campus-caption h1 { font-size: clamp(30px, 4vw, 54px); line-height: 1.06; }
+.campus-caption p { margin: 12px 0 0; color: #f0f7fa; }
+#reservation-panel {
+  padding: clamp(14px, 2vw, 26px);
+  border: 1px solid #ffffffb0;
+  border-radius: 16px;
+  background: #f3f9fbd9;
+}
+#reservation-panel .tabs { margin-top: 0; }
+#reservation-panel .tabs button { background: transparent; }
+#reservation-panel .card { background: #fffffff0; }
+@media (max-width: 800px) {
+  .campus-module { --portal-header: 66px; }
+}
+@media (max-width: 620px) {
+  .campus-canvas { left: 42%; }
+  .campus-scene::after { background: linear-gradient(180deg, #091e2ca6, transparent 74%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campus-layer { transform: none; }
+}
